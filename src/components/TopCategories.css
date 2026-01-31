@@ -1,0 +1,283 @@
+.top-categories,
+.top-categories .content-wrapper,
+.product-slider {
+  overflow: visible; /* allow children to overflow */
+}
+
+.top-categories .content-wrapper {
+  width: 95%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 30px;
+  box-sizing: border-box;
+}
+
+.top-categories {
+  background-color: #f5f5f5;
+  padding: 30px 20px;
+  text-align: center;
+  margin-top: -60px;
+}
+
+.top-categories .heading {
+  font-size: 1.8rem;
+  margin-bottom: 30px;
+  position: relative;
+  font-weight: 500; 
+}
+
+.heading-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40px;
+  width: 40%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.heading-line .line {
+  flex: 1;
+  height: 2.5px;
+  background-color:#e5e5e5;
+  max-width: 90px;
+  z-index: 0;
+  margin-top: -2px;
+  font-weight: 500; 
+}
+
+.diamond-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  z-index: 1;
+}
+
+.diamond {
+  width: 30px;
+  height: 30px;
+  border: 2px solid #e5e5e5; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(45deg);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: #f5f5f5;
+  top: -1px;
+  position: relative;
+}
+
+.diamond span {
+  transform: rotate(-45deg);
+  font-size: 18px;
+  color: black;
+}
+
+.diamond:hover {
+  border-color: #7AB831;
+  background-color: white;
+}
+
+.product-slider {
+  display: flex;
+  gap: 20px;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  transition: transform 0.6s ease-in-out;
+  width: max-content; /* ensures it doesn't shrink */
+}
+.product-card {
+  background-color: white;
+  width: 250px;
+  height: 280px;
+  position: relative;
+  flex-shrink: 0; /* prevent shrinking */
+  overflow: visible;
+  text-align: center;
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.product-card::after {
+  content: "";
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 250px;
+  height: 80px;
+  background-color: #f5f5f5;
+  border-radius: 50%;
+  z-index: 0; /* behind the image */
+}
+
+.product-name {
+  font-weight: bold;
+  margin-bottom: 10px;
+  z-index: 2;
+}
+
+/* Image at bottom with overflow */
+.product-image {
+  position: absolute;
+  bottom: 10px; /* push more outside card */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 250px;
+  height: 250px;
+  z-index: 2;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 2s cubic-bezier(0.25, 0.1, 0.25, 1); /* very slow and smooth */
+}
+
+.product-image img:hover {
+  transform: scale(1.2); /* slow zoom on hover */
+}
+/* Lines change color when active */
+.heading-line .line.active {
+  background-color: #7AB831;
+}
+
+/* Diamonds change color when active */
+.diamond.active {
+  background-color: #7AB831;
+  border-color: #7AB831;
+}
+
+.diamond.active span {
+  color: white;
+}
+.product-slider-wrapper {
+  overflow: hidden;
+   width: calc(250px * 5 + 20px * 4); /* 5 cards + 4 gaps */
+  margin: 0 auto; /* center */
+}
+/* Mobile adjustments */
+/* Mobile adjustments */
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .top-categories .content-wrapper {
+    padding: 0 8px;
+  }
+
+  .product-slider-wrapper {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .product-slider {
+    gap: 10px;
+  }
+
+  .product-card {
+     width: calc((100% - 2 * 6px) / 3);
+    height: 170px; /* slightly taller to fit larger image */
+    background-color: #fff;
+    border-radius: 6px;
+    padding-top: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    position: relative;
+    box-sizing: border-box;
+  }
+
+  .product-card::after {
+    display: none;
+  }
+
+  .product-name {
+    font-size: 14px;
+    margin-bottom: 5px;
+    font-weight: 500; 
+  }
+
+  /* 🔹 Increased size */
+ .product-image {
+    width: 95%;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    top: -35px; /* moves image slightly upward */
+  }
+
+  .product-image img {
+    width: 120%;
+    height: 120%;
+    object-fit: contain;
+  }
+}
+@media (max-width: 768px) {
+  /* Add space above heading */
+  .top-categories {
+    padding-top: 70px; 
+    padding-right: 0; 
+    padding-left:0; 
+    padding-bottom: 20px; 
+
+  }
+  .diamond-container{
+    gap: 10px; 
+  }
+
+  /* Make diamonds and arrows smaller */
+  .diamond {
+    width: 22px;
+    height: 22px;
+  }
+
+  .diamond span {
+    font-size: 14px;
+  }
+
+  /* Make lines longer */
+  .heading-line {
+    width: 60%; /* longer line under heading */
+    margin-bottom: 30px;
+  }
+
+  .heading-line .line {
+    max-width: none;
+  }
+
+  /* Reduce padding on sides to make cards fill more width */
+  .top-categories .content-wrapper {
+    padding: 0 5px;
+  }
+
+  /* Reduce gap between cards */
+  .product-slider {
+    gap: 6px;
+  }
+
+  /* Make cards slightly wider to fill space */
+  .product-card {
+    width: calc((100% - 2 * 6px) / 3);
+  }
+  .top-categories .heading{
+    margin-bottom: 20px; 
+    margin-top: 5px; 
+    font-size: 25px; 
+  }
+}
+.diamond {
+  outline: none;
+  -webkit-tap-highlight-color: transparent; /* removes tap highlight on mobile */
+}
+
+
+
+
+

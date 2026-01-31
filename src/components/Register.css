@@ -1,0 +1,231 @@
+/* ===========================
+   Modern Register Page Styling
+=========================== */
+
+.register-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+  font-family: "Inter", sans-serif;
+}
+
+/* ✅ Background image */
+.register-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  filter: brightness(1.1);
+}
+
+/* ✅ Left overlay with soft gradient */
+.register-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.85) 0%,   /* was 0.95 */
+    rgba(255, 255, 255, 0.45) 40%,  /* was 0.6 */
+    rgba(255, 255, 255, 0.05) 100%  /* was 0.1 */
+  );
+  z-index: 1;
+}
+
+/* ✅ Container (keeps box on right) */
+.register-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding-right: 10%;
+}
+
+/* ✅ Register box with glass effect */
+.register-box {
+  width: 400px;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  border: 1px dashed #e5e5e5; 
+  border-radius: 4px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  padding: 45px 35px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+/* ✅ Headings */
+.register-box h2 {
+  color: #2d2d2d;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  letter-spacing: 0.3px;
+}
+
+.register-subtitle {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 25px;
+  line-height: 1.5;
+}
+
+/* ✅ Form layout */
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ✅ Input styling */
+.register-form input {
+  padding: 12px 14px;
+  font-size: 14px;
+  border: 1px solid #e2e2e2;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.9);
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.register-form input:focus {
+  border-color: #7ab831;
+  background: #fff;
+}
+
+.register-form input::placeholder {
+  font-size: 13px;
+  color: #999;
+}
+
+/* ✅ Button styling */
+.register-btn {
+  background-color: #7ab831; 
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.3s ease;
+}
+
+.register-btn:hover {
+  background-color: #000; 
+}
+
+/* ✅ Login link */
+.register-login {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #777;
+}
+
+.register-login a {
+  color: #7ab831;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.register-login a:hover {
+  color: #000;
+  text-decoration: underline;
+}
+.back-home {
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.back-home a {
+  color: #555;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.back-home a:hover {
+  color: #7ab831;
+  text-decoration: underline;
+}
+@media (max-width: 1024px) {
+  .register-container {
+    padding-right: 6%;
+  }
+
+  .register-box {
+    width: 380px;
+    padding: 40px 30px;
+  }
+}
+@media (max-width: 768px) {
+  .register-page {
+    justify-content: center;
+  }
+
+  .register-overlay {
+    background: rgba(255, 255, 255, 0.85);
+  }
+
+  .register-container {
+    justify-content: center;
+    padding-right: 0;
+    padding: 0 20px;
+  }
+
+  .register-box {
+    width: 100%;
+    max-width: 420px;
+    padding: 35px 25px;
+  }
+
+  .register-box h2 {
+    font-size: 20px;
+  }
+
+  .register-subtitle {
+    font-size: 13px;
+  }
+}
+@media (max-width: 480px) {
+  .register-container {
+    padding: 0 15px;
+  }
+
+  .register-box {
+    padding: 30px 20px;
+    border-radius: 3px;
+  }
+
+  .register-form {
+    gap: 14px;
+  }
+
+  .register-form input {
+    padding: 11px 12px;
+    font-size: 13px;
+  }
+
+  .register-btn {
+    width: 100%;
+    font-size: 14px;
+    padding: 11px;
+  }
+
+  .register-login {
+    font-size: 13px;
+  }
+
+  .back-home {
+    font-size: 12px;
+  }
+}

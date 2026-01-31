@@ -1,0 +1,255 @@
+.blog-section {
+  background-color: #f5f5f5;
+  padding: 5px 20px;
+  text-align: center;
+  padding-bottom: 50px; 
+}
+
+.blog-box {
+  max-width: 1300px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 10px 10px;
+  box-sizing: border-box;
+}
+
+.blog-heading {
+  font-size: 1.8rem;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+/* Heading line + diamonds */
+.heading-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40px;
+  width: 40%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.heading-line .line {
+  flex: 1;
+  height: 2.5px;
+  background-color: #e5e5e5;
+  max-width: 90px;
+  z-index: 0;
+}
+
+.diamond-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  z-index: 1;
+}
+
+.diamond {
+  width: 30px;
+  height: 30px;
+  border: 2px solid #e5e5e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(45deg);
+  cursor: pointer;
+  background-color: #f5f5f5;
+  transition: all 0.3s ease;
+}
+
+.diamond span {
+  transform: rotate(-45deg);
+  font-size: 18px;
+  color: black;
+}
+
+.diamond:hover {
+  border-color: #7AB831;
+  background-color: white;
+}
+
+/* Slider */
+.blog-slider-wrapper {
+  overflow: hidden;
+  width: calc((415px + 20px) * 3); /* 3 visible cards */
+  margin: 0 auto;
+}
+
+.blog-slider {
+  display: flex;
+  gap: 20px;
+}
+
+.blog-card {
+  width: 415px;
+  flex-shrink: 0;
+  position: relative;
+  overflow: visible;
+}
+.blog-card:hover{
+    cursor: pointer;
+
+}
+.blog-image-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.blog-image-wrapper img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  transition: transform 2s cubic-bezier(0.45, 0, 0.25, 1.2); /* smooth start, natural acceleration */
+}
+
+.blog-image-wrapper:hover img {
+  transform: scale(1.55) rotate(-6deg); /* deeper zoom + slightly stronger tilt */
+}
+/* Search & Share icons */
+.overlay-icons {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0;
+  transform: translateX(30px); /* initially pushed to the right */
+  transition: all 0.5s ease;
+}
+
+.blog-image-wrapper:hover .overlay-icons {
+  opacity: 1;
+  transform: translateX(0); /* slide in to original position */
+}
+.overlay-icons .icon {
+  width: 40px;
+  height: 40px;
+  background-color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.4s ease-in-out;
+}
+
+.overlay-icons .icon:hover {
+  background-color: #7AB831;
+  color: #fff;
+}
+/* Date box */
+.blog-date {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #7AB831;
+  color: white;
+  padding: 5px 12px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  z-index: 2;
+}
+
+/* Title box */
+.blog-title {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: white;
+  padding: 8px 12px;
+  font-weight: 500;
+  color: black;
+  border-radius: 4px;
+  transition: color 0.3s ease;
+}
+
+.blog-title:hover {
+  color: #7AB831;
+}
+/* Overlay box (white background) at bottom center */
+.blog-overlay-box {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: white;
+  padding: 70px 20px 20px; /* top padding extra for date box */
+  width: 80%;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+
+/* Date box (green) placed above the white box, overlapping */
+.blog-overlay-box .blog-date {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #7AB831;
+  color: white;
+  padding: 5px 12px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 400;
+  z-index: 3;
+}
+
+/* Title text inside white box */
+.blog-overlay-box .blog-title {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: black;
+  margin-top: 15px;
+  transition: color 0.3s ease;
+}
+
+.blog-overlay-box .blog-title:hover {
+  color: #7AB831;
+  cursor: pointer;
+}
+/* ✅ Show only one full blog card on mobile */
+@media (max-width: 768px) {
+  .blog-slider-wrapper {
+    width: 100%;              /* full width of screen */
+    overflow: hidden;         /* hides next card */
+  }
+
+  .blog-card {
+    width: 100% !important;   /* one full card fits screen */
+    flex-shrink: 0;
+  }
+
+  .blog-image-wrapper img {
+    height: 400px;            /* smaller height for mobile */
+  }
+
+  .blog-overlay-box {
+    width: 70%;
+    padding: 60px 10px 10px;
+  }
+
+  .blog-overlay-box .blog-title {
+    font-size: 1rem;
+  }
+  .blog-overlay-box .blog-date {
+  padding: 2px 10px;
+
+}
+
+}
+
+
+.blog-card {
+  cursor: pointer;
+}
+.overlay-icons .icon {
+  cursor: pointer;
+}

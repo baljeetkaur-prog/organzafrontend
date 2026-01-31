@@ -1,0 +1,985 @@
+.trends-product-card {
+  box-sizing: border-box;
+}
+
+.trends-section {
+  padding: 40px 20px;
+  background-color: #f5f5f5;
+  text-align: center;
+}
+
+.trends-heading {
+ font-size: 1.8rem;
+    margin-bottom: 30px;
+    position: relative;
+    font-weight: 500;
+}
+
+/* Diamond Arrows */
+.trends-heading-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+  width: 40%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.trends-line {
+  flex: 1;
+  height: 2.5px;
+  background-color: #e5e5e5;
+  max-width: 90px;
+}
+
+.trends-diamond-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  z-index: 1;
+}
+
+.trends-diamond {
+  width: 30px;
+  height: 30px;
+  border: 2px solid #e5e5e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(45deg);
+  cursor: pointer;
+  background-color: #f5f5f5;
+  transition: all 0.3s ease;
+}
+
+.trends-diamond span {
+  transform: rotate(-45deg);
+  font-size: 18px;
+  color: black;
+}
+
+.trends-diamond:hover {
+  border-color: #7AB831;
+  background-color: #fff;
+}
+
+/* Tabs */
+.trends-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.trends-tab-btn {
+  padding: 8px 20px;
+  border: 2px dotted #e5e5e5;
+  border-radius: 4px;
+  background-color: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.trends-tab-btn.active,
+.trends-tab-btn:hover {
+  background-color: #7AB831;
+  color: #fff;
+  border-color: #7AB831;
+}
+
+/* Slider */
+.trends-product-slider-wrapper {
+  overflow: hidden;
+  width: calc(250px * 5 + 20px * 4); /* 5 cards visible per row */
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.trends-product-slider {
+  display: flex;
+  flex-wrap: wrap; /* allow multiple rows */
+  gap: 20px;
+  transition: transform 0.6s ease-in-out;
+  margin-bottom: -20px; /* adjust for row gap */
+}
+
+/* Card wrapper */
+.trends-product-card-wrapper {
+  width: 250px;
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: visible;
+}
+
+/* Card itself (U-shape like TopCategories) */
+.trends-product-card {
+  background-color: white;
+  width: 250px;
+  height: 320px;
+  position: relative;
+  text-align: center;
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow: visible;
+  border: 2px dotted #e5e5e5;
+}
+.trends-product-card:hover{
+  cursor:pointer; 
+}
+
+.trends-product-card::after {
+  content: "";
+  position: absolute;
+  bottom: -40px; /* depth of the curve */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 250px;
+  height: 80px;
+  background-color: #f5f5f5;
+  border-radius: 50%;
+  z-index: 0; /* behind the image */
+  border-top: 2px dotted #e5e5e5; /* only top border of the U */
+  border-left: none;
+  border-right: none;
+  border-bottom: none;
+}
+
+/* Product image */
+.trends-product-image {
+  width: 210px;           /* bigger image */
+  height: 210px;          /* bigger image */
+  margin: 0 auto;
+  position: absolute;     /* absolute allows perfect centering */
+  top: 50%;               /* center vertically */
+  left: 50%;              /* center horizontally */
+  transform: translate(-50%, -50%); /* exact center */
+  z-index: 2;
+}
+
+.trends-product-image img:hover {
+  transform: scale(1.2);
+}
+
+/* Info */
+.trends-product-info {
+  margin-top: 20px;
+  text-align: center;
+  z-index: 2;
+}
+
+/* Rating */
+.trends-rating {
+  margin: 5px 0;
+  margin-top: -40px; 
+  display: flex;
+  justify-content: center;
+  gap: 2px; /* spacing between stars */
+}
+
+
+.trends-star {
+  font-size: 18px;
+  color: #ccc;
+}
+
+.trends-star.filled {
+  color: #ffb503;
+}
+
+/* Product Name & Price */
+.trends-product-name {
+  font-weight: 400;
+  font-size: 16px; 
+  margin: 8px 0;
+}
+
+.trends-price {
+  margin-bottom: 10px;
+  font-weight: 600; 
+  font-size: 17px; 
+}
+
+.trends-price .trends-original {
+  color: #777;
+  text-decoration: line-through;
+  margin-left: 5px;
+  font-size: 15px; 
+  font-weight: 500; 
+}
+
+
+/* OFFER Badge - pointing left */
+/* NEW Badge - pointing right, very sharp tip */
+/* NEW Badge - pointing right, very sharp & longer tip */
+.trends-new-badge {
+  left: 0;
+  top: 10px;
+  background-color: #7AB831;
+  padding: 5px 25px 5px 10px;
+  position: absolute;
+  font-size: 12px;
+  font-weight: 500;
+  color: #fff;
+  z-index: 3;
+  clip-path: polygon(
+    0% 0%,       /* top-left */
+    75% 0%,      /* top-right of rectangle */
+    100% 50%,    /* tip point */
+    75% 100%,    /* bottom-right of rectangle */
+    0% 100%      /* bottom-left */
+  );
+}
+
+/* OFFER Badge - pointing left, very sharp & longer tip */
+.trends-offer-badge {
+  right: 0;
+  top: 10px;
+  background-color: #b7162d;
+  padding: 5px 12px 5px 25px;
+  position: absolute;
+  font-size: 12px;
+  font-weight: 500;
+  color: #fff;
+  z-index: 3;
+  clip-path: polygon(
+    25% 0%,      /* top-right of rectangle */
+    100% 0%,     /* top-left */
+    100% 100%,   /* bottom-left */
+    25% 100%,    /* bottom-right of rectangle */
+    0% 50%       /* tip point */
+  );
+}
+
+
+/* triangle pointing left */
+.trends-offer-badge::after {
+  content: "";
+  position: absolute;
+  left: -6px;  /* outside the badge on left */
+  top: 50%;
+  transform: translateY(-50%);
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-right: 6px solid #b7162d; /* triangle pointing left */
+}
+
+.trends-product-slider-row {
+  display: flex;
+  gap: 20px;
+  transition: transform 0.5s ease;
+}
+/* Line color changes if active */
+.trends-line.left-line.active {
+  background-color: #7AB831;
+}
+
+.trends-line.right-line.active {
+  background-color: #7AB831;
+}
+
+/* Diamond changes if active (hover or clicked) */
+.trends-diamond.active {
+  background-color: #7AB831;
+  border-color: #7AB831;
+}
+
+.trends-diamond.active span {
+  color: white;
+}
+
+/* Wrapper ensures zoom stays inside shape */
+.trends-product-image-wrapper {
+  width: 210px;
+  height: 210px;
+  margin: 0 auto;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  overflow: hidden; /* ✅ keeps zoom inside */
+  border-radius: 0; /* clean edges */
+}
+
+/* Image container */
+.trends-product-image {
+  width: 100%;
+  height: 100%;
+}
+
+/* Image itself */
+.trends-product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.8s cubic-bezier(0.25, 1, 0.3, 1); /* ⏳ slower + smoother */
+  will-change: transform; /* better GPU performance */
+}
+
+/* Hover zoom effect (contained) */
+.trends-product-image-wrapper:hover img {
+  transform: scale(1.2);
+}
+.trends-product-image {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.trends-product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    opacity 0.7s ease-in-out,
+    transform 1.8s cubic-bezier(0.25, 1, 0.3, 1);
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.trends-product-image img.main-img {
+  opacity: 1;
+  z-index: 1;
+}
+
+.trends-product-image img.hover-img {
+  opacity: 0;
+  z-index: 2;
+}
+
+/* Smooth crossfade + zoom */
+.trends-product-image-wrapper:hover .main-img {
+  opacity: 0;
+  transform: scale(1.15);
+}
+
+.trends-product-image-wrapper:hover .hover-img {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+/* -------------------------------- */
+/* Hover Icons + Add to Cart Effect */
+/* -------------------------------- */
+
+/* Container for icons */
+.trends-hover-icons {
+  position: absolute;
+  bottom: 20px; /* baseline position for the row */
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  display: flex;
+  gap: 10px;
+  opacity: 0;
+  transition: all 0.4s ease;
+  z-index: 5;
+}
+/* Each icon style */
+.trends-icon {
+  width: 38px;
+  height: 38px;
+  background: #fff;
+  border-radius: 50%;
+  border: 2px dotted #e5e5e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.trends-icon:hover {
+  background-color: #fff;
+  color: #7AB831;
+  border-color: #7AB831;
+  transform: none;
+}
+/* Adjust individual icons vertically */
+.trends-hover-icons .trends-icon:nth-child(1) {
+  transform: translateY(4px); /* Eye icon slightly lower */
+}
+
+.trends-hover-icons .trends-icon:nth-child(2) {
+  transform: translateY(-4px); /* Heart icon slightly higher */
+}
+
+.trends-hover-icons .trends-icon:nth-child(3) {
+  transform: translateY(4px); /* Compare icon slightly lower */
+}
+
+/* Add to cart initially hidden */
+.trends-add-to-cart {
+  display: none;
+  font-weight: 500;
+  color: #333;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;       /* thickness of underline */
+  text-underline-offset: 5px;           /* space between text and underline */
+  cursor: pointer;
+  margin-top: 5px;
+  font-size: 15px;
+}
+
+.trends-add-to-cart:hover {
+  color: #7AB831;
+}
+/* On hover — trigger everything together */
+.trends-product-card:hover .trends-hover-icons,
+.trends-product-card-wrapper:hover .trends-hover-icons {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Hide price and show Add to Cart */
+.trends-product-card:hover .trends-price,
+.trends-product-card-wrapper:hover .trends-price {
+  display: none;
+}
+
+.trends-product-card:hover .trends-add-to-cart,
+.trends-product-card-wrapper:hover .trends-add-to-cart {
+  display: block;
+}
+
+/* Also trigger image hover effect */
+.trends-product-card:hover .trends-product-image img.main-img,
+.trends-product-card-wrapper:hover .trends-product-image img.main-img {
+  opacity: 0;
+}
+
+.trends-product-card:hover .trends-product-image img.hover-img,
+.trends-product-card-wrapper:hover .trends-product-image img.hover-img {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  /* Section & content wrapper like top-categories */
+  .trends-section {
+    padding: 30px 5px 20px;
+    text-align: center;
+  }
+
+  .trends-content-wrapper {
+    width: 95%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0;
+    box-sizing: border-box;
+    overflow: visible;
+  }
+
+  /* Heading & line like top-categories */
+  .trends-heading {
+    font-size: 25px;
+    margin-bottom: 20px;
+    margin-top: 5px;
+  }
+
+  .trends-heading-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60%;
+    margin: 0 auto 30px;
+  }
+
+  .trends-line {
+    flex: 1;
+    height: 2.5px;
+    background-color: #e5e5e5;
+    max-width: none;
+  }
+
+  .trends-diamond-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    z-index: 1;
+  }
+
+  .trends-diamond {
+    width: 22px;
+    height: 22px;
+  }
+
+  .trends-diamond span {
+    font-size: 14px;
+  }
+
+  /* Slider wrapper like top-categories */
+  .trends-product-slider-wrapper {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  /* Each row of slider */
+  .trends-product-slider-row {
+    display: flex;
+    gap: 6px; /* similar to product-slider */
+    transition: transform 0.5s ease;
+  }
+
+  /* Product cards adjustments */
+  .trends-product-card-wrapper {
+    width: calc((100% - 6px) / 2); /* 2 cards per row */
+    flex-shrink: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .trends-product-card {
+    width: 100%;
+    height: auto;
+    padding-top: 15px;
+    background-color: #fff;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 2px dotted #e5e5e5;
+    text-align: center;
+    
+  }
+
+  /* Remove U-shape bottom */
+  .trends-product-card::after {
+    display: none;
+  }
+
+  /* Product image adjustments */
+  .trends-product-image-wrapper {
+    width: 95%;
+    height: 180px;
+    overflow: hidden;
+    position: relative;
+    margin: 0 auto;
+  }
+
+  .trends-product-image img {
+    width: 120%;
+    height: 120%;
+    object-fit: contain;
+    transition: transform 1.5s ease;
+  }
+
+  .trends-product-image-wrapper:hover img {
+    transform: scale(1.1);
+  }
+
+  /* Product info */
+  .trends-product-info {
+    margin-top: 10px;
+  }
+
+  .trends-product-name {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 5px;
+  }
+
+  .trends-price-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .trends-price {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .trends-price .trends-original {
+    font-size: 12px;
+    margin-left: 5px;
+  }
+
+  .trends-add-to-cart {
+    font-size: 12px;
+    margin-top: 5px;
+  }
+
+  /* Hover effects: only button changes, no product name movement */
+  .trends-product-card:hover .trends-product-name,
+  .trends-product-card:hover .trends-product-image img {
+    transform: none !important;
+  }
+}
+@media (max-width: 768px) {
+  .trends-product-slider-wrapper {
+    width: 100%;      /* full width of screen */
+    overflow: hidden; /* hide partial cards */
+  }
+
+  .trends-product-slider-row {
+    display: flex;
+    gap: 6px; /* same as gap in JS */
+    transition: transform 0.5s ease;
+  }
+
+  .trends-product-card-wrapper {
+    width: calc((100% - 6px) / 2); /* 2 cards per row */
+    flex-shrink: 0;
+  }
+}
+@media (max-width: 768px) {
+  .trends-product-card-wrapper {
+    width: calc((100% - 6px) / 2);
+    flex-shrink: 0;
+  }
+
+  .trends-product-card {
+    width: 100%;
+    height: auto;
+    min-height: 330px; /* slightly taller cards */
+    background-color: #fff;
+    border-radius: 6px;
+    border: 2px dotted #e5e5e5;
+    overflow: hidden;
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* remove curved bottom */
+  .trends-product-card::after {
+    display: none;
+  }
+
+  /* product image */
+  .trends-product-image-wrapper {
+    width: 90%;
+    height: 190px;
+    overflow: hidden;
+    position: relative;
+    margin: 0 auto;
+    border-radius: 6px;
+  }
+
+  .trends-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.3s ease;
+  }
+
+  .trends-product-image-wrapper:hover img {
+    transform: scale(1.1);
+  }
+
+  /* show 3 icons permanently under image */
+.trends-hover-icons {
+    position: static;
+    opacity: 1;
+    transform: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;   /* vertically centered icons */
+    gap: 10px;             /* even spacing */
+    margin-top: 50px;
+  }
+   .trends-hover-icons .trends-icon:nth-child(1),
+  .trends-hover-icons .trends-icon:nth-child(2),
+  .trends-hover-icons .trends-icon:nth-child(3) {
+    transform: none !important;
+  }
+
+  .trends-icon {
+    width: 32px;
+    height: 32px;
+    background: #fff;
+    border: 1.5px dotted #e5e5e5;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    color: #333;
+  }
+
+  /* rating stars below icons */
+  .trends-rating {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    margin-top: -50px;
+    margin-bottom: 40px;
+  }
+
+  /* name and price area */
+  .trends-product-info {
+    margin-top: 5px;
+    text-align: center;
+  }
+
+  .trends-product-name {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 5px;
+  }
+
+  .trends-price-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .trends-price {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .trends-price .trends-original {
+    font-size: 12px;
+    text-decoration: line-through;
+    margin-left: 5px;
+    color: #777;
+  }
+
+  .trends-add-to-cart {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 5px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+
+  .trends-add-to-cart:hover {
+    color: #7AB831;
+  }
+
+  /* disable hover hide/show behaviors for mobile */
+  .trends-product-card:hover .trends-price,
+  .trends-product-card:hover .trends-add-to-cart {
+    display: block;
+  }
+
+  .trends-product-card:hover .trends-hover-icons {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* 🧩 Mobile: Keep "Add to Cart" always visible, disable hover */
+@media (max-width: 768px) {
+
+  /* Make sure card has enough room */
+  .trends-product-card {
+    padding-bottom: 45px;
+    position: relative;
+  }
+
+  /* Keep price visible */
+  .trends-product-card .trends-price {
+    display: block !important;
+    margin-bottom: 5px;
+  }
+
+  /* Keep Add to Cart visible below price */
+  .trends-add-to-cart {
+    display: block !important;
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 3px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+    color: #333;
+  }
+
+  .trends-add-to-cart:hover {
+    color: #7AB831;
+  }
+
+  /* Disable hover swap (desktop behavior) */
+  .trends-product-card:hover .trends-price,
+  .trends-product-card-wrapper:hover .trends-price {
+    display: block !important;
+  }
+
+  .trends-product-card:hover .trends-add-to-cart,
+  .trends-product-card-wrapper:hover .trends-add-to-cart {
+    display: block !important;
+  }
+
+  /* Keep hover icons static */
+  .trends-hover-icons {
+    opacity: 1 !important;
+    transform: none !important;
+    position: static;
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+    margin-top: 60px;
+  }
+
+  /* Keep hover image swap working */
+  .trends-product-card:hover .trends-product-image img.main-img {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+
+  .trends-product-card:hover .trends-product-image img.hover-img {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+/* 🔄 MOBILE: enable same smooth zoom + fade as desktop */
+@media (max-width: 768px) {
+
+  /* Ensure both images are stacked absolutely */
+  .trends-product-image {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .trends-product-image img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition:
+      opacity 0.7s ease-in-out,
+      transform 1.8s cubic-bezier(0.25, 1, 0.3, 1);
+    will-change: transform, opacity;
+  }
+
+  .trends-product-image img.main-img {
+    opacity: 1;
+    z-index: 1;
+  }
+
+  .trends-product-image img.hover-img {
+    opacity: 0;
+    z-index: 2;
+  }
+
+  /* ✨ same hover zoom + fade */
+  .trends-product-image-wrapper:hover .main-img {
+    opacity: 0;
+    transform: scale(1.15);
+  }
+
+  .trends-product-image-wrapper:hover .hover-img {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+
+  /* If you want it even smoother/slower */
+  .trends-product-image img {
+    transition:
+      opacity 0.9s ease-in-out,
+      transform 2s cubic-bezier(0.25, 1, 0.3, 1);
+  }
+}
+
+.single-img .hover-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.single-img:hover .hover-img {
+  opacity: 1;
+}
+/* 📱 Special Products ONLY — Mobile tabs: 3 + 3 centered */
+@media (max-width: 768px) {
+  .trends-section:has(.specialp-heading) .trends-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: center;
+    gap: 10px 12px; /* row-gap | column-gap */
+    margin-bottom: 25px;
+  }
+
+  .trends-section:has(.specialp-heading) .trends-tab-btn {
+    padding: 6px 14px;
+    font-size: 13px;
+    text-align: center;
+    white-space: nowrap;
+  }
+}
+/* =========================
+   SKELETON LOADER
+========================= */
+
+.skeleton-card {
+  pointer-events: none;
+}
+
+.skeleton-img {
+  height: 200px;
+  background: linear-gradient(
+    90deg,
+    #eee 25%,
+    #f5f5f5 37%,
+    #eee 63%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+.skeleton-info {
+  padding: 10px;
+}
+
+.skeleton-line {
+  height: 12px;
+  margin-bottom: 8px;
+  background: linear-gradient(
+    90deg,
+    #eee 25%,
+    #f5f5f5 37%,
+    #eee 63%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+.skeleton-line.short {
+  width: 60%;
+}
+
+.skeleton-line.price {
+  width: 40%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+
+
+
+
+
+
+
+
+

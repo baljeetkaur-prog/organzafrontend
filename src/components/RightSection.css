@@ -1,0 +1,621 @@
+/* Pagination Box */
+.pagination-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #eee;
+  padding: 10px 20px;
+  margin-top: 30px;
+  border-radius: 6px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Left Text */
+.pagination-info {
+  font-size: 13px;
+  color: #222;
+}
+
+/* Buttons */
+.pagination-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.page-btn {
+  background: #fff;
+  border: 1px dashed #e5e5e5;
+  color: #777;
+  padding: 9px 14px;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.page-btn:hover,
+.page-btn.active {
+  background: #7ab831;
+  color: #fff;
+  border-color: #7ab831;
+}
+
+/* Default Grid View (already looks good) */
+.product-container.grid-view {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 25px;
+}
+
+/* ✅ List View */
+.product-container.list-view {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.product-container.list-view .trends-product-card-wrapper {
+  display: flex;
+  align-items: stretch;
+  background: #fff;
+  border: 1px solid #ddd;
+  width: 100%;
+  padding: 15px;
+  gap: 20px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+/* make it wide horizontally */
+.product-container.list-view .trends-product-card {
+  flex: 0 0 250px;
+  margin: 0;
+  border: none;
+  box-shadow: none;
+}
+
+/* remove image overlap and bottom spacing */
+.product-container.list-view .trends-product-card .trends-product-image-wrapper {
+  margin: 0;
+  height: 100%;
+}
+
+.product-container.list-view .trends-product-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Make hover icons hidden or aligned */
+.product-container.list-view .trends-hover-icons {
+  display: none;
+}
+
+/* Adjust price layout */
+.product-container.list-view .trends-price-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Add active view icon color */
+.view-icons svg {
+  cursor: pointer;
+  font-size: 18px;
+  margin-right: 10px;
+  color: #888;
+}
+
+.view-icons svg.active {
+  color: #7ab831;
+}
+.product-container.list-view .trends-product-card::after {
+  display: none !important;
+}
+/* ==========================
+   CLEAN LIST VIEW LAYOUT
+   ========================== */
+
+.product-container.list-view {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Horizontal card layout */
+.product-container.list-view .trends-product-card-wrapper {
+  display: flex;
+  flex-direction: row; /* ✅ Image left, info right */
+  align-items: stretch;
+  width: 100%;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  padding:20px;
+  gap: 80px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+    border: 1px dashed #e5e5e5;
+}
+
+/* Left: image only */
+.product-container.list-view .trends-product-card {
+  flex: 0 0 230px; /* fixed width for image */
+  height: 250px;
+  border: none;
+  box-shadow: none;
+  position: relative;
+
+}
+
+.product-container.list-view .trends-product-image-wrapper {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Hide hover effects in list mode */
+.product-container.list-view .trends-hover-icons {
+  display: none;
+}
+
+/* Right: info aligned neatly */
+.product-container.list-view .trends-product-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+  padding-right: 20px;
+}
+
+/* Name */
+.product-container.list-view .trends-product-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: #222;
+  margin-bottom: 6px;
+}
+
+/* Description */
+.product-container.list-view .trends-description {
+  font-size: 14px;
+  color: #777;
+  line-height: 1.5;
+  margin: 2px 0 10px 0;
+}
+
+/* Rating */
+.product-container.list-view .trends-rating {
+  justify-content: flex-start;
+  margin-bottom: 6px;
+}
+
+/* Price and cart button row */
+.product-container.list-view .trends-price-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.product-container.list-view .trends-price {
+  font-size: 16px;
+  font-weight: 600;
+  color: #000;
+}
+
+
+
+
+/* Adjust badges */
+.product-container.list-view .trends-new-badge {
+  top: 8px;
+  left: 8px;
+}
+
+.product-container.list-view .trends-offer-badge {
+  top: 8px;
+  right: 8px;
+}
+
+/* --- LIST VIEW LAYOUT FIX --- */
+
+/* Reorder layout styling */
+.list-view .trends-product-card-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.list-view .trends-product-image-wrapper {
+  flex: 0 0 200px;
+}
+
+.list-view .trends-product-info {
+  flex: 1;
+  text-align: left;
+  padding: 10px 0;
+}
+
+/* Remove hover effect for price & add to cart in list view */
+.list-view .trends-price,
+.list-view .trends-add-to-cart {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+/* Maintain hover effect only for image */
+.list-view .trends-product-card:hover .trends-product-image img.hover-img {
+  opacity: 1;
+}
+
+/* Optional: spacing for readability */
+.list-info-layout .trends-product-name {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.list-info-layout .trends-price {
+  font-size: 15px;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.list-info-layout .trends-rating {
+  margin-bottom: 5px;
+}
+
+.list-info-layout .trends-description {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.list-info-layout .trends-add-to-cart {
+  background: #52b349;
+  color: #fff;
+  padding: 8px 16px;
+  width: fit-content;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Disable hover hide/show for list view */
+.product-container.list-view .trends-product-card:hover .trends-price,
+.product-container.list-view .trends-product-card-wrapper:hover .trends-price,
+.product-container.list-view .trends-product-card:hover .trends-add-to-cart,
+.product-container.list-view .trends-product-card-wrapper:hover .trends-add-to-cart {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+.product-container.list-view .trends-product-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  margin-top: -80px;
+}
+.product-container.list-view .trends-product-info .trends-rating{
+  margin-top:1px; 
+}
+/* ✅ Always show icons in list view */
+.product-container.list-view .trends-hover-icons {
+  display: flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  position: static !important;
+}
+/* Row containing Add to Cart + icons */
+.product-container.list-view .trends-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+/* Add to Cart link style */
+.product-container.list-view .trends-add-to-cart {
+  color: #000;
+  text-decoration: underline;
+  background: none;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  transition: color 0.3s;
+}
+
+.product-container.list-view .trends-add-to-cart:hover {
+  color: #7ab831;
+}
+
+/* Inline icons beside Add to Cart */
+.product-container.list-view .list-icons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.product-container.list-view .list-icons .trends-icon {
+  color: #555;
+  cursor: pointer;
+  transition: color 0.3s;
+  font-size: 15px;
+}
+
+.product-container.list-view .list-icons .trends-icon:hover {
+  color: #7ab831;
+}
+.product-container.list-view .trends-product-card > .trends-hover-icons {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* ✅ Keep icons visible beside Add to Cart in list view */
+.product-container.list-view .trends-product-info .list-icons {
+  display: flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+/* ✅ LIST VIEW FIX — make icons inline & static */
+.product-container.list-view .trends-hover-icons {
+  display: flex !important;
+  flex-direction: row !important; /* horizontal */
+  justify-content: flex-start !important;
+  align-items: center !important;
+  gap: 10px !important;
+  position: static !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  margin-top: 0 !important;
+}
+
+/* ✅ Remove hover animation offsets for list view */
+.product-container.list-view .trends-hover-icons .trends-icon:nth-child(1),
+.product-container.list-view .trends-hover-icons .trends-icon:nth-child(2),
+.product-container.list-view .trends-hover-icons .trends-icon:nth-child(3) {
+  transform: none !important;
+}
+
+/* ✅ Icon look clean & consistent */
+.product-container.list-view .trends-icon {
+  width: 34px;
+  height: 34px;
+  background: #fff;
+  border: 1.5px dotted #e5e5e5;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: #333;
+  transition: all 0.3s ease;
+}
+
+.product-container.list-view .trends-icon:hover {
+  color: #7AB831;
+  border-color: #7AB831;
+}
+
+/* ✅ Hide top hover icons from image in list view */
+.product-container.list-view .trends-product-card > .trends-hover-icons {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* ================================
+   FIX: Single image hover behavior
+   ================================ */
+
+/* Ensure main image is ALWAYS visible */
+.trends-product-image.single-img .main-img {
+  opacity: 1 !important;
+  transform: scale(1);
+  transition: transform 0.7s ease-in-out;
+}
+
+/* On hover → scale image instead of hiding */
+.trends-product-card:hover .trends-product-image.single-img .main-img {
+  opacity: 1 !important;      /* 🔑 critical */
+  transform: scale(1.12);    /* zoom effect */
+}
+
+/* Prevent hover-img logic from affecting single image */
+.trends-product-image.single-img .hover-img {
+  display: none !important;
+}
+.trends-rating svg {
+  vertical-align: middle;
+  shape-rendering: geometricPrecision;
+}
+.trends-rating {
+  display: flex;
+  align-items: center;
+  gap: 1px; /* 🔥 adjust: 0.5px / 1px / 2px */
+}
+
+.trends-rating svg {
+  margin: 0;
+}
+/* RightSection mobile: 2 columns */
+@media (max-width: 768px) {
+  .right-section-products .product-container.grid-view {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 columns */
+    gap: 10px; /* spacing between cards */
+  }
+
+  .right-section-products .trends-product-card-wrapper {
+    width: 100% !important; /* take full width of column */
+  }
+}
+/* Reset margin-top for info */
+.product-container.list-view .trends-product-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  margin-top: 0; /* ✅ remove negative margin */
+  padding: 0; /* optional: reset padding if needed */
+}
+
+/* Ensure card wrapper aligns items properly */
+.product-container.list-view .trends-product-card-wrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start; /* aligns top instead of stretching */
+  width: 100%;
+  background: #fff;
+  border: 1px dashed #e5e5e5;
+  border-radius: 6px;
+  padding: 20px;
+  gap: 30px; /* reduced gap to prevent overflow */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+/* Fix info section width */
+.product-container.list-view .trends-product-info {
+  flex: 1; /* take remaining space */
+}
+
+/* Fix text wrapping */
+.product-container.list-view .trends-product-name,
+.product-container.list-view .trends-description {
+  overflow-wrap: break-word; /* ensure long words wrap */
+  word-break: break-word;
+}
+/* ───────────────────────────────────────────────
+   LIST VIEW on MOBILE (≤ 768px)
+   ─────────────────────────────────────────────── */
+@media (max-width: 768px) {
+
+  .product-container.list-view {
+    gap: 16px;
+  }
+
+  /* Main card wrapper — full width + symmetric padding */
+  .product-container.list-view .trends-product-card-wrapper {
+    flex-direction: column;
+    width: 100%;
+    margin: 0;                      /* reset any previous auto margins */
+    padding: 16px;                  /* equal padding on all sides */
+    gap: 16px;
+    border: 1px dashed #e8e8e8;
+    border-radius: 4px;
+    background: #fff;
+
+    /* Important: reset any inherited alignment */
+    align-items: stretch;           /* children should stretch full width */
+    justify-content: flex-start;
+  }
+
+  /* Image container — centered but **not** shrinking the whole layout */
+  .product-container.list-view .trends-product-card {
+    width: 100%;
+    max-width: 280px;               /* ← cap maximum image width */
+    height: 220px;
+    margin: 0 auto;                 /* only centers the image block */
+    padding: 0;
+  }
+
+  .product-container.list-view .trends-product-image-wrapper {
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  /* ── All content BELOW image ── left aligned & full width */
+  .product-container.list-view .trends-product-info {
+    width: 100%;
+    margin: 0;
+    padding: 0 4px;                 /* tiny side breathing room */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;        /* ← crucial */
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  /* Force left alignment on all important text elements */
+  .product-container.list-view .trends-product-name,
+  .product-container.list-view .trends-description,
+  .product-container.list-view .trends-rating,
+  .product-container.list-view .trends-price,
+  .product-container.list-view .trends-price-wrapper,
+  .product-container.list-view .trends-actions-row {
+    width: 100%;
+    text-align: left;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  /* Price + actions row – stack vertically, left aligned */
+  .product-container.list-view .trends-price-wrapper,
+  .product-container.list-view .trends-actions-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+  }
+
+
+  /* Icons row – left aligned */
+  .product-container.list-view .list-icons {
+    justify-content: flex-start;
+    gap: 20px;
+    width: 100%;
+  }
+
+  /* Remove any negative or conflicting margins */
+  .product-container.list-view .trends-product-info {
+    margin-top: 0 !important;
+  }
+}
+@media (max-width: 768px) {
+  .product-container.list-view {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .product-container.list-view .trends-product-card-wrapper {
+    width: 100%;
+    margin: 0; /* ❗ remove auto margins */
+    box-sizing: border-box;
+  }
+}
+/* =====================================
+   LIST VIEW — ALWAYS SHOW ADD TO CART
+   (Desktop + Mobile)
+   ===================================== */
+
+.product-container.list-view .trends-add-to-cart {
+  display: inline-flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  position: static !important;
+}
+
+/* Kill hover logic leaking from grid view */
+.product-container.list-view .trends-product-card:hover .trends-add-to-cart,
+.product-container.list-view .trends-product-card-wrapper:hover .trends-add-to-cart {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}

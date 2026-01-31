@@ -1,0 +1,150 @@
+/* ===== Page Wrapper ===== */
+.return-page {
+  background: #f8f8f8;
+  min-height: 60vh;
+  padding: 40px 0;
+}
+
+/* ===== Header Box ===== */
+.return-header-box {
+  max-width: 1300px;
+  margin: 0 auto 25px auto;
+  padding: 0 20px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fff;
+}
+
+.return-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #222;
+}
+
+.return-breadcrumb {
+  font-size: 14px;
+  color: #777;
+}
+
+.return-breadcrumb-active {
+  color: #000;
+  font-weight: 500;
+}
+
+/* ===== Content Layout ===== */
+.return-content {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 20px;
+
+  display: flex;
+  gap: 25px;
+}
+
+/* ===== Left Section ===== */
+.return-left-section {
+  flex: 1;
+}
+
+/* ===== Main Box ===== */
+.return-box {
+  background: #fff;
+  border: 1px dashed #e5e5e5;
+  border-radius: 4px;
+}
+
+/* ===== Box Header ===== */
+.return-box-header {
+  border-bottom: 1px solid #ddd;
+  padding: 20px;
+  font-weight: 600;
+  font-size: 16px;
+  color: #222;
+}
+
+/* ===== Text Content ===== */
+.return-text-content {
+  padding: 20px;
+}
+
+.return-text-content p {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 15px;
+  margin-top: 0;
+}
+
+/* ===== Back Home ===== */
+.return-back-home {
+  margin-top: 15px;
+}
+
+.return-back-home-link {
+  font-size: 14px;
+  color: #7ab831;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.return-back-home-link:hover {
+  color: #000;
+}
+
+/* ===== Right Info Box ===== */
+.return-info-box {
+  width: 350px;
+  background: #fff;
+  border: 1px dashed #e5e5e5;
+  border-radius: 4px;
+  height: fit-content;
+}
+
+/* ===== Info Header ===== */
+.return-info-row {
+  border-bottom: 1px solid #ddd;
+  padding: 20px;
+  font-weight: 600;
+  font-size: 15px;
+  color: #222;
+}
+
+/* ===== Points ===== */
+.return-points {
+  padding: 15px 20px;
+  font-size: 14px;
+  color: #555;
+  line-height: 1.8;
+  margin-top: 0;
+}
+
+/* ===== Highlight ===== */
+.return-highlight {
+  padding: 15px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #7ab831;
+  text-align: center;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.return-icon {
+  font-size: 16px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 992px) {
+  .return-content {
+    flex-direction: column;
+  }
+
+  .return-info-box {
+    width: 100%;
+  }
+}

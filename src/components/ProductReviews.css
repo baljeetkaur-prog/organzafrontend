@@ -1,0 +1,244 @@
+/* ===== Page Wrapper ===== */
+.product-review-page {
+  padding: 20px 20px;
+  min-height: 100vh;
+  max-width: 1200px; /* same as cart max width */
+  margin: 0 auto;
+}
+
+/* ===== Header ===== */
+.products-header-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.product-name-head {
+  font-size: 20px;
+  font-weight: 600;
+  color: #222;
+}
+
+.breadcrumb {
+  font-size: 13px;
+  color: #777;
+}
+
+.breadcrumb-active {
+  font-weight: 500;
+}
+
+/* ===== Main Content: Left/Right Layout like Cart ===== */
+.review-content {
+  display: flex;
+  gap: 30px;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+/* ===== Left Section: Product Info ===== */
+.review-left-section {
+  flex: 1;
+}
+
+.review-product-box {
+  background: #fff;
+  border: 1px dashed #e5e5e5;
+  border-radius: 4px;
+  padding: 15px;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.review-product-box img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.review-product-box h3 {
+  font-size: 14px;
+  font-weight: 500;
+  color: #222;
+  margin: 0 0 6px 0;
+}
+
+.review-product-box p {
+  font-size: 15px;
+  font-weight: 600;
+  color: #222;
+  margin: 0;
+}
+
+/* ===== Right Section: Review Input ===== */
+.review-right-section {
+  width: 320px; /* same as cart summary */
+  background: #fff;
+  border: 1px dashed #e5e5e5;
+  border-radius: 4px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* ===== Star Rating ===== */
+.star-rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 15px;
+}
+
+.star-rating p {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.star-rating span {
+  font-size: 14px;
+  margin-left: 10px;
+  font-weight: 500;
+}
+
+.star {
+  cursor: pointer;
+  transition: color 200ms;
+}
+
+/* ===== Review Comment Textarea ===== */
+.review-comment textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px dashed #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  resize: vertical;
+  margin-bottom: 20px;
+  color: #222;
+  box-sizing: border-box;
+}
+.review-comment textarea:focus{
+  outline: none; 
+}
+
+/* ===== Submit Button ===== */
+.submit-review-btn {
+  width: 100%;
+  background: #7ab831;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.submit-review-btn:hover {
+  background: #000;
+}
+
+/* ===== Responsive Adjustments ===== */
+
+/* Tablet / medium screens */
+@media (max-width: 1024px) {
+  .review-right-section {
+    width: 300px;
+  }
+}
+
+/* Mobile - stack sections vertically and center */
+@media (max-width: 900px) {
+  .review-content {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .review-left-section,
+  .review-right-section {
+    width: 100%;
+    max-width: 500px;
+    box-sizing: border-box;
+  }
+
+  .product-review-page {
+    padding: 15px;
+  }
+}
+
+/* Small mobile adjustments */
+@media (max-width: 768px) {
+  .products-header-box {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+/* Extra small screens ≤ 575.98px */
+@media (max-width: 575.98px) {
+  .product-review-page {
+    padding: 10px;
+  }
+
+  .review-product-box img {
+    width: 65px;
+    height: 65px;
+  }
+
+  .review-product-box h3 {
+    font-size: 13px;
+  }
+
+  .review-product-box p {
+    font-size: 13px;
+  }
+
+  .star-rating .star {
+    width: 28px;
+    height: 28px;
+  }
+
+  .star-rating span {
+    font-size: 12px;
+  }
+
+  .review-comment textarea {
+    font-size: 12px;
+    padding: 10px;
+  }
+
+  .submit-review-btn {
+    font-size: 13px;
+    padding: 10px;
+  }
+}
+.breadcrumb {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+}
+
+.breadcrumb-home {
+  color: #000; /* black */
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.breadcrumb-home:hover {
+  color: #7ab831; /* green on hover */
+}
+
+.breadcrumb-separator {
+  margin: 0 5px;
+  color: #777; /* grey separator */
+}
+
+.breadcrumb-current {
+  color: #777; /* grey text for current page */
+  font-weight: 500;
+}

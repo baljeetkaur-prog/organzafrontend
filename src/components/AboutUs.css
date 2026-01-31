@@ -1,0 +1,152 @@
+/* ===== Page Wrapper ===== */
+.aboutus-page {
+  background: #f8f8f8;
+  min-height: 60vh;
+  padding: 40px 0;
+}
+
+/* ===== Header Box (same as products-header-box) ===== */
+.aboutus-header-box {
+  max-width: 1300px;
+  margin: 0 auto 25px  auto;
+  padding: 0 20px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fff;
+}
+
+.aboutus-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #222;
+}
+
+.breadcrumb {
+  font-size: 14px;
+  color: #777;
+}
+
+.breadcrumb-active {
+  color: #000;
+  font-weight: 500;
+}
+
+/* ===== Content Layout ===== */
+.aboutus-content {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 20px;
+
+  display: flex;
+  gap: 25px;
+}
+
+/* ===== Left Section ===== */
+.aboutus-left-section {
+  flex: 1;
+}
+
+/* ===== Main Box (same as cart-items-box / change-password-box) ===== */
+.aboutus-box {
+  background: #fff;
+  border: 1px dashed #e5e5e5;
+  border-radius: 4px;
+}
+
+/* ===== Box Header ===== */
+.aboutus-box-header {
+  border-bottom: 1px solid #ddd;
+  padding: 20px;
+  font-weight: 600;
+  font-size: 16px;
+  color: #222;
+  background: #fff;
+}
+
+/* ===== Text Content ===== */
+.aboutus-text-content {
+  padding: 20px;
+}
+
+.aboutus-text-content p {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 15px;
+  margin-top:0; 
+}
+
+/* ===== Back Home Link ===== */
+.back-home {
+  margin-top: 15px;
+}
+
+.back-home-link {
+  font-size: 14px;
+  color: #7ab831;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.back-home-link:hover {
+  color: #000;
+}
+
+/* ===== Right Info Box (same width as cart-summary-box) ===== */
+.aboutus-info-box {
+  width: 350px;
+  background: #fff;
+  border: 1px dashed #e5e5e5;
+  border-radius: 4px;
+  height: fit-content;
+}
+
+/* ===== Info Header ===== */
+.info-row {
+  border-bottom: 1px solid #ddd;
+  padding: 20px;
+  font-weight: 600;
+  font-size: 15px;
+  color: #222;
+}
+
+/* ===== Points ===== */
+.aboutus-points {
+  padding: 15px 20px;
+  font-size: 14px;
+  color: #555;
+  line-height: 1.8;
+  margin-top:0; 
+}
+
+/* ===== Highlight ===== */
+.aboutus-highlight {
+  padding: 15px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #7ab831;
+  text-align: center;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.aboutus-icon {
+  font-size: 16px;
+}
+
+
+/* ===== Responsive ===== */
+@media (max-width: 992px) {
+  .aboutus-content {
+    flex-direction: column;
+  }
+
+  .aboutus-info-box {
+    width: 100%;
+  }
+}

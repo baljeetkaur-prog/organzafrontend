@@ -1,0 +1,231 @@
+/* Footer Section */
+.footer-section {
+  width: 100%;
+  background-color: #fff;
+  color: #333;
+  font-family: sans-serif;
+  padding: 50px 0 0; 
+}
+
+.footer-box {
+  width: 85%;                /* ✅ matches header width */
+  max-width: 1300px;         /* ✅ keeps it from growing too wide */
+  margin: 0 auto;            /* ✅ centers it perfectly */
+  display: flex;
+  gap: 50px;
+  flex-wrap: wrap;
+  box-sizing: border-box;    /* ✅ ensures padding doesn’t overflow */
+}
+
+/* Left Section */
+.footer-left {
+  flex: 1 1 300px;
+  min-width: 0; /* ✅ allows flex child to shrink properly */
+}
+
+.footer-logo {
+  width: 150px;
+  margin-bottom: 15px;
+}
+
+.footer-description {
+  color: #777;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin-bottom: 15px;
+  max-width: 100%; /* ✅ keeps it inside container */
+  word-wrap: break-word; /* ✅ ensures long text breaks properly */
+  overflow-wrap: break-word; /* ✅ modern alternative */
+}
+
+.footer-follow {
+  color: #333;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px; /* ↓ reduced space below icons */
+}
+
+.social-icon {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.facebook { background-color: #3b5998; }
+.twitter { background-color: #1da1f2; }
+.google { background-color: #db4437; }
+.linkedin { background-color: #0077b5; }
+.pinterest { background-color: #bd081c; }
+
+/* Right Section */
+.footer-right {
+  flex: 2 1 600px;
+  display: flex;
+  gap: 15px; /* ↓ reduced from 25px */
+  border-left: 1px dotted #ccc;
+  padding-left: 25px; /* ↓ slightly reduced */
+  flex-wrap: wrap;
+  position: relative;
+}
+
+/* Columns */
+.footer-right .footer-column {
+  flex: 1 1 180px; /* ↓ slightly tighter width */
+  position: relative;
+}
+
+.footer-right .footer-column:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1px;
+  height: 100%;
+  border-right: 1px dotted #ccc;
+}
+
+.footer-column h4 {
+  margin-bottom: 10px; /* ↓ reduced from 12px */
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+  letter-spacing: 1.3px;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 6px; /* ↓ reduced gap between links */
+}
+
+.footer-column ul li a,
+.contactinfo-p {
+  color: #777;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.footer-column ul li a:hover {
+  color: #7ab831;
+}
+
+/* Payment icons */
+.footer-payments {
+  display: flex;
+  gap: 10px;
+  margin-top: 5px; /* ↓ reduced top margin */
+}
+
+.payment-icon {
+  font-size: 28px;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Individual card colors */
+.payment-icon.visa { color: #1a1f71; }
+.payment-icon.mastercard { color: #eb001b; }
+.payment-icon.paypal { color: #003087; }
+.payment-icon.amex { color: #2e77bc; }
+.payment-icon.discover { color: #ff6000; }
+
+/* Footer bottom */
+.footer-bottom {
+  background-color: #000;
+  color: #fff;
+  text-align: center;
+  padding: 15px 0;
+  margin-top: 25px;
+  font-size: 0.85rem;
+}
+
+/* ---------- Responsive Footer Layout ---------- */
+@media (max-width: 768px) {
+.footer-box {
+  width: 85%;                /* ✅ matches header width */
+  max-width: 1300px;         /* ✅ keeps it from growing too wide */
+  display: flex;
+  gap: 50px;
+  flex-wrap: wrap;
+  box-sizing: border-box;    /* ✅ ensures padding doesn’t overflow */
+}
+  .footer-right {
+    border-left: none;
+    padding-left: 0;
+    flex-direction: column;
+    gap: 20px;               /* ← gap between columns */
+  }
+
+  .footer-right .footer-column {
+    width: 100%;
+    border: none;
+    margin-bottom: 5px;
+  }
+
+  .footer-right .footer-column:not(:last-child)::after {
+    display: none;
+  }
+
+  .footer-column h4 {
+    margin-bottom: 6px;
+  }
+
+  .footer-column ul li {
+    margin-bottom: 5px;
+  }
+
+  .footer-left,
+  .footer-right,
+  .footer-column {
+    text-align: left;
+  }
+
+  .footer-socials {
+    justify-content: flex-start;
+    margin-bottom: 0px;
+  }
+
+  .footer-payments {
+    justify-content: flex-start;
+    margin-top: 5px;
+  }
+
+  .footer-bottom {
+    margin-top: 20px;
+    font-size: 0.8rem;
+  }
+  .info-head{
+    margin-top: -30px; 
+  }
+  .account-head{
+    margin-top:-60px; 
+  }
+  .contact-head{
+    margin-top:-60px;
+  }
+  
+}
+@media (max-width: 768px) {
+  .footer-description {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    text-align: justify; /* ✅ better readability */
+    margin-bottom: 10px;
+  }
+}

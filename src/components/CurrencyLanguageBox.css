@@ -1,0 +1,60 @@
+.currency-language-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  color: white;
+  font-size: 14px;
+}
+
+/* Each selector */
+.currency-selector,
+.language-selector {
+  position: relative;
+  cursor: pointer;
+}
+
+.curlan-divider {
+  color: white;
+  margin: 0 8px;
+}
+
+.dropdown-icon {
+  margin-left: 5px;
+  font-size: 12px;
+}
+
+/* Dropdown renamed -> curlan-box */
+.curlan-box {
+  position: absolute;
+  top: 150%;
+  left: 0;
+  background: white;
+  color: #444;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  min-width: 160px;
+  border-bottom: 2px solid #7AB831;
+  z-index: 100;
+  list-style: none;
+  padding: 6px 0;
+  margin: 0;
+}
+
+/* Dropdown item renamed -> curlan-item */
+.curlan-item {
+  padding: 10px 10px;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+}
+
+.curlan-item:hover {
+  color: #7AB831;
+}
+
+.flag {
+  margin-right: 8px;
+  font-size: 16px;
+}

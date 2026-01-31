@@ -1,0 +1,150 @@
+/* ===== Page Wrapper ===== */
+.terms-page {
+  background: #f8f8f8;
+  min-height: 60vh;
+  padding: 40px 0;
+}
+
+/* ===== Header Box ===== */
+.terms-header-box {
+  max-width: 1300px;
+  margin: 0 auto 25px auto;
+  padding: 0 20px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fff;
+}
+
+.terms-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #222;
+}
+
+.terms-breadcrumb {
+  font-size: 14px;
+  color: #777;
+}
+
+.terms-breadcrumb-active {
+  color: #000;
+  font-weight: 500;
+}
+
+/* ===== Content Layout ===== */
+.terms-content {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 20px;
+
+  display: flex;
+  gap: 25px;
+}
+
+/* ===== Left Section ===== */
+.terms-left-section {
+  flex: 1;
+}
+
+/* ===== Main Box ===== */
+.terms-box {
+  background: #fff;
+  border: 1px dashed #e5e5e5;
+  border-radius: 4px;
+}
+
+/* ===== Box Header ===== */
+.terms-box-header {
+  border-bottom: 1px solid #ddd;
+  padding: 20px;
+  font-weight: 600;
+  font-size: 16px;
+  color: #222;
+}
+
+/* ===== Text Content ===== */
+.terms-text-content {
+  padding: 20px;
+}
+
+.terms-text-content p {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 15px;
+  margin-top: 0;
+}
+
+/* ===== Back Home ===== */
+.terms-back-home {
+  margin-top: 15px;
+}
+
+.terms-back-home-link {
+  font-size: 14px;
+  color: #7ab831;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.terms-back-home-link:hover {
+  color: #000;
+}
+
+/* ===== Right Info Box ===== */
+.terms-info-box {
+  width: 350px;
+  background: #fff;
+  border: 1px dashed #e5e5e5;
+  border-radius: 4px;
+  height: fit-content;
+}
+
+/* ===== Info Header ===== */
+.terms-info-row {
+  border-bottom: 1px solid #ddd;
+  padding: 20px;
+  font-weight: 600;
+  font-size: 15px;
+  color: #222;
+}
+
+/* ===== Points ===== */
+.terms-points {
+  padding: 15px 20px;
+  font-size: 14px;
+  color: #555;
+  line-height: 1.8;
+  margin-top: 0;
+}
+
+/* ===== Highlight ===== */
+.terms-highlight {
+  padding: 15px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #7ab831;
+  text-align: center;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.terms-icon {
+  font-size: 16px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 992px) {
+  .terms-content {
+    flex-direction: column;
+  }
+
+  .terms-info-box {
+    width: 100%;
+  }
+}

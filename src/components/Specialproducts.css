@@ -1,0 +1,96 @@
+ .specialp-heading{
+ font-size: 1.8rem;
+    margin-bottom: 30px;
+    position: relative;
+    font-weight: 500;
+    margin-top:-20px; 
+ }
+ /* ========== Responsive Design ========== */
+
+/* 🖥️ Large screens (default)
+   4 cards per row – handled by base CSS */
+
+/* 📱 Tablets (max-width: 992px) */
+@media (max-width: 992px) {
+  .specialp-product-card {
+    width: 45%; /* 2 per row */
+    margin-bottom: 25px;
+  }
+
+  .specialp-section {
+    padding: 60px 15px;
+  }
+
+  .specialp-heading {
+    font-size: 1.6rem;
+  }
+}
+
+/* 📱 Mobiles (max-width: 768px) */
+@media (max-width: 768px) {
+  .specialp-section {
+    padding: 50px 15px;
+  }
+
+  .specialp-product-slider-wrapper {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .specialp-product-card {
+    width: 48%;
+    margin-bottom: 25px;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  /* Always show icons below image on mobile */
+  .specialp-hover-icons {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    position: relative;
+    margin-top: 8px;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  /* Disable hover zoom effect on mobile */
+  .specialp-product-card:hover img {
+    transform: none !important;
+  }
+
+  .specialp-add-to-cart {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    position: relative;
+    margin-top: 10px;
+  }
+
+  .specialp-heading {
+    font-size: 1.4rem;
+  }
+
+  .specialp-diamond {
+    width: 7px;
+    height: 7px;
+  }
+}
+
+/* 📱 Small phones (max-width: 480px) */
+@media (max-width: 480px) {
+  .specialp-product-card {
+    width: 100%;
+  }
+
+  .specialp-heading {
+    font-size: 1.2rem;
+  }
+
+  .specialp-hover-icons {
+    gap: 8px;
+  }
+
+  .specialp-add-to-cart button {
+    font-size: 0.85rem;
+    padding: 6px 10px;
+  }
+}

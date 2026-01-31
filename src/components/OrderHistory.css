@@ -1,0 +1,279 @@
+/* Reuse Cart layout */
+.cart-content {
+  display: flex;
+  gap: 30px;
+}
+
+.cart-items-box {
+  background: #fff;
+  border: 1px dashed #e5e5e5;
+  border-radius: 4px;
+  flex: 1;
+}
+
+/* Order container */
+.order-box {
+  background: #fafafa;
+  border: 1px solid #e6e6e6;
+  border-radius: 6px;
+  margin: 20px;
+  overflow: hidden;
+}
+
+/* Order header */
+.order-top {
+  display: grid;
+  grid-template-columns: 1fr auto; /* left expands, right shrinks */
+  align-items: center;
+  padding: 15px 20px;
+  font-weight: 600;
+  font-size: 14px;
+  background: #fff;
+}
+
+.order-divider {
+  height: 1px;
+  background: #eaeaea;
+  margin: 0 20px;
+}
+
+
+/* Order footer */
+.order-footer {
+  display: grid;
+  grid-template-columns: 1fr auto; /* date | order total */
+  align-items: center;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.order-total {
+  justify-self: end;          /* 🔑 same vertical alignment */
+  font-weight: 700;
+  font-size: 15px;
+  color: #000;
+}
+
+/* ===== Order Status ===== */
+.order-status {
+  display: inline-flex;      /* 🔑 shrink to content */
+  align-items: center;
+  justify-content: center;
+  width: fit-content;        /* 🔑 no full width */
+  max-width: max-content;
+
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 12px;
+  text-transform: capitalize;
+}
+/* Pending – light premium red */
+.status-pending {
+  background: #fde2e2;
+  color: #b42318;
+  border: 1px solid #f8b4b4;
+}
+
+/* Delivered – green */
+.status-delivered {
+  background: #eaf4d9;
+  color: #7AB831;
+  border: 1px solid #7AB831;
+}
+/* Cancelled – gray */
+.status-cancelled {
+  background: #f2f2f2;
+  color: #555;
+}
+.item-total {
+  justify-self: end;          /* 🔑 aligns with status + order total */
+  font-weight: 600;
+  color: #222;
+  white-space: nowrap;
+}
+
+.order-total {
+  font-weight: 700;
+  font-size: 15px;
+  color: #000;
+}
+.cart-item {
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 20px;
+  background: #fff;
+}
+.cart-item + .cart-item {
+  border-top: 1px dashed #eee;
+}
+.order-top {
+  background: #fff;
+}
+.order-top {
+  background: #fff;
+}
+.order-id {
+  font-weight: 600;
+  font-size: 14px;
+  color: #000;
+  background: #fff; /* ensure it’s white */
+  padding: 0;        /* optional, reset padding */
+  display: inline-block; /* prevent overlap */
+}
+.order-tracking {
+  padding: 10px 20px;
+  font-size: 14px;
+  background: #f9f9f9;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.tracking-location,
+.tracking-estimate {
+  margin-bottom: 6px;
+}
+.tracking-steps {
+  display: flex;
+  margin-top: 12px;
+  position: relative;
+  align-items: flex-start;
+}
+
+.tracking-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 12px;
+  color: #888;
+  width: 70px;              /* 🔑 controls total width */
+}
+
+/* Connecting line */
+.tracking-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 6px;                 /* center of circle */
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: #ccc;
+  z-index: 0;
+}
+/* Completed line */
+.tracking-step.done:not(:last-child)::after {
+  background: #7AB831;
+}
+
+
+/* Circle */
+.step-circle {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ccc;
+  margin-bottom: 6px;
+  z-index: 1;               /* 🔑 keep above line */
+}
+
+/* Completed circle */
+.tracking-step.done .step-circle {
+  background: #7AB831;
+}
+
+/* Completed text */
+.tracking-step.done {
+  color: #7AB831;
+}
+
+
+.step-circle {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ccc;
+  margin-bottom: 4px;
+}
+
+.tracking-step.done .step-circle {
+  background: #7AB831
+}
+/* Confirmed – green badge */
+.status-confirmed {
+  background: #eaf4d9; /* light version of #7AB831 */
+  color: #7AB831;
+  border: 1px solid #7AB831;
+}
+.order-cart-final-price{
+   color: #777;        /* soft dark grey */
+  font-size: 13px;
+  font-weight: 500;
+}
+.order-review-link {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #444;
+  text-decoration: none;
+}
+
+.order-review-link:hover {
+  color: #000;
+}
+
+.review-icon {
+  font-size: 14px;
+}
+/* ======================= */
+/* Review link per product */
+/* ======================= */
+.item-review-link {
+  margin-top: 6px;                  /* small spacing from price */
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;                         /* space between icon and text */
+  font-size: 13px;                   /* same as order-review-link */
+  color: #444;                       /* soft dark grey */
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.item-review-link:hover {
+  color: #000;                       /* highlight on hover */
+}
+
+.item-review-link .review-icon {
+  font-size: 14px;                   /* same as .review-icon for order-review-link */
+  color: #555;                        /* subtle dark grey */
+}
+.breadcrumb {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+}
+
+.breadcrumb-home {
+  color: #000; /* black */
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.breadcrumb-home:hover {
+  color: #7ab831; /* green on hover */
+}
+
+.breadcrumb-separator {
+  margin: 0 5px;
+  color: #777; /* grey separator */
+}
+
+.breadcrumb-current {
+  color: #777; /* greyish text for current page */
+  font-weight: 500;
+}
+

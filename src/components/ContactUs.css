@@ -1,0 +1,129 @@
+/* ===== Page Wrapper ===== */
+.contactus-page {
+  background: #f8f8f8;
+  min-height: 60vh;
+  padding: 40px 0;
+}
+
+/* ===== Header Box ===== */
+.contactus-header-box {
+  max-width: 1300px;
+  margin: 0 auto 25px auto;
+  padding: 0 20px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fff;
+}
+
+.contactus-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #222;
+}
+
+/* ===== Content Layout ===== */
+.contactus-content {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 20px;
+
+  display: flex;
+  gap: 25px;
+}
+
+/* ===== Left Section ===== */
+.contactus-left-section {
+  flex: 1;
+}
+
+/* ===== Main Box ===== */
+.contactus-box {
+  background: #fff;
+  border: 1px dashed #e5e5e5;
+  border-radius: 4px;
+}
+
+/* ===== Box Header ===== */
+.contactus-box-header {
+  border-bottom: 1px solid #ddd;
+  padding: 20px;
+  font-weight: 600;
+  font-size: 16px;
+  color: #222;
+  background: #fff;
+}
+
+/* ===== Text Content ===== */
+.contactus-text-content {
+  padding: 20px;
+}
+
+.contactus-text-content p {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 15px;
+  margin-top:0; 
+}
+
+/* ===== Right Info Box ===== */
+.contactus-info-box {
+  width: 350px;
+  background: #fff;
+  border: 1px dashed #e5e5e5;
+  border-radius: 4px;
+  height: fit-content;
+}
+
+/* ===== Contact Points ===== */
+.contactus-points {
+  padding: 15px 20px;
+  font-size: 14px;
+  color: #555;
+  margin-top:0; 
+}
+
+.contactus-points p {
+  display: flex;
+  gap: 8px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+  margin-top:0; 
+}
+
+.contactus-icon {
+  color: #7ab831;
+  font-size: 14px;
+  margin-top: 3px;
+}
+
+/* ===== Highlight ===== */
+.contactus-highlight {
+  padding: 15px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #7ab831;
+  text-align: center;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.contactus-highlight-icon {
+  font-size: 16px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 992px) {
+  .contactus-content {
+    flex-direction: column;
+  }
+
+  .contactus-info-box {
+    width: 100%;
+  }
+}
